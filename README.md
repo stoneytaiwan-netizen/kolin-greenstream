@@ -18,3 +18,4 @@
 - `renovation/assets/data.js` 型錄、案例、試算單價（示範資料）
 - `docs/renovation-feasibility.md` 可行性評估與分階段路線
 - `docs/renovation-apps-script.gs` 表單後端（Google 試算表）
+- `docs/renovation-phase2.md` 第二階段規劃（BOM 報價引擎、B2B 會員）
