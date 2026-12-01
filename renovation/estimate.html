@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>裝修預算試算｜建築設計裝修工場</title>
+<meta name="description" content="輸入坪數、屋況、裝修等級與工項，立即試算裝修預算區間、工項拆解與預估工期。新成屋、中古屋、老屋翻新皆適用。">
+<meta name="theme-color" content="#2c3a47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231b1c1e'/%3E%3Cpath d='M8 30V17l12-9 12 9v13' fill='none' stroke='%23f3f1ec' stroke-width='2.4'/%3E%3Cpath d='M15 30v-8h10v8' fill='%23c94a17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="estimate.html">
+<div id="site-header"></div>
+
+<main>
+<header class="page-head"><div class="wrap">
+  <span class="crumb"><a href="index.html">首頁</a> ／ 預算試算</span>
+  <h1>裝修預算試算</h1>
+  <p>依空間、屋況與工項即時估算。金額為市場參考區間，用於規劃預算；正式報價以到府丈量為準。</p>
+</div></header>
+
+<section class="sec" style="padding-top:32px">
+  <div class="wrap layout">
+    <form id="est" novalidate>
+      <div class="panel">
+        <h2>1｜空間條件</h2>
+        <p class="muted" style="font-size:.88rem;margin-bottom:16px">屋況會自動帶入常見工項，您可以在下一步調整。</p>
+        <div class="form-grid">
+          <div class="field full"><span class="lbl">空間類型</span><div class="opts" id="spaces"></div></div>
+          <div class="field full"><span class="lbl">屋況</span><div class="opts" id="conds"></div></div>
+          <div class="field full">
+            <label for="ping">室內坪數 <span class="hint">（不含公設、陽台）</span></label>
+            <div class="range-row"><input type="range" id="ping-r" min="5" max="120" value="30" aria-label="坪數滑桿"><input type="number" id="ping" inputmode="numeric" min="5" max="300" value="30"></div>
+          </div>
+          <div class="field full"><span class="lbl">裝修等級</span><div class="opts" id="levels"></div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>2｜工項選擇</h2>
+        <p class="muted" style="font-size:.88rem;margin-bottom:16px">勾選要施作的項目；依數量計價的項目可修改數量。</p>
+        <div class="items" id="items"></div>
+      </div>
+    </form>
+
+    <aside>
+      <div class="panel" aria-live="polite">
+        <span class="eyebrow">Estimate</span>
+        <div style="margin:8px 0 4px" class="muted">參考預算區間</div>
+        <div class="result-total" id="total">—</div>
+        <dl class="kv" style="margin:16px 0 0">
+          <dt>平均每坪</dt><dd id="perping">—</dd>
+          <dt>預估工期</dt><dd id="weeks">—</dd>
+          <dt>勾選工項</dt><dd id="count">—</dd>
+        </dl>
+        <div class="bars" id="bars" style="margin-top:18px"></div>
+        <div class="btns" style="margin-top:20px;display:grid">
+          <a class="btn primary" id="to-inquiry" href="inquiry.html?type=renovate">帶入需求單，取得正式報價</a>
+          <button class="btn ghost sm" type="button" id="copy">複製試算結果</button>
+        </div>
+      </div>
+      <div class="panel" style="font-size:.84rem;color:var(--ink-soft)">
+        <b style="color:var(--ink)">試算未包含</b>
+        <ul style="margin:6px 0 0;padding-left:1.2em">
+          <li>活動家具、家電、窗簾與軟裝</li>
+          <li>結構補強、外牆、屋頂防水</li>
+          <li>室內裝修審查許可規費</li>
+          <li>大樓管理費用、保證金</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { esc, wan, toast, store } = APP;
+  const E = DATA.estimate;
+  const qs = new URLSearchParams(location.search);
+  const state = {
+    space: 'apt',
+    cond: qs.get('cond') && E.conditions.some(c => c.id === qs.get('cond')) ? qs.get('cond') : 'mid',
+    level: 'std',
+    ping: Math.max(5, Math.min(300, Number(qs.get('ping')) || 30)),
+    on: {}, qty: {},
+  };
+  const opt = (name, list, cur) => list.map(x => `<label class="opt"><input type="radio" name="${name}" value="${x.id}"${x.id === cur ? ' checked' : ''}><span>${esc(x.name)}${x.desc ? `<small class="muted" style="font-weight:400">・${esc(x.desc)}</small>` : ''}</span></label>`).join('');
+  document.getElementById('spaces').innerHTML = opt('space', E.spaces, state.space);
+  document.getElementById('conds').innerHTML = opt('cond', E.conditions, state.cond);
+  document.getElementById('levels').innerHTML = opt('level', E.levels, state.level);
+
+  function applyDefaults() {
+    const c = E.conditions.find(x => x.id === state.cond);
+    E.items.forEach(i => { state.on[i.id] = c.defaults.includes(i.id); });
+  }
+  function defaultQty() { E.items.forEach(i => { if (i.per === 'unit') state.qty[i.id] = i.qty(state.ping); }); }
+  applyDefaults(); defaultQty();
+
+  function renderItems() {
+    document.getElementById('items').innerHTML = E.items.map(i => `
+      <div class="item${state.on[i.id] ? '' : ' off'}">
+        <input type="checkbox" id="it-${i.id}" data-item="${i.id}"${state.on[i.id] ? ' checked' : ''}>
+        <label for="it-${i.id}"><b>${esc(i.name)}</b><span>${esc(i.note)}・${wan(i.range[0])}–${wan(i.range[1])} / ${i.per === 'ping' ? '坪' : esc(i.unit)}</span></label>
+        ${i.per === 'unit' ? `<span class="qty"><input type="number" min="0" max="999" inputmode="numeric" data-qty="${i.id}" value="${state.qty[i.id]}" aria-label="${esc(i.name)}數量">${esc(i.unit)}</span>` : `<span class="qty mono">${state.ping} 坪</span>`}
+      </div>`).join('');
+  }
+
+  function calc() {
+    const lv = E.levels.find(x => x.id === state.level).factor;
+    const sp = E.spaces.find(x => x.id === state.space).factor;
+    const rows = E.items.filter(i => state.on[i.id]).map(i => {
+      const q = i.per === 'ping' ? state.ping : (state.qty[i.id] || 0);
+      const f = i.fixed ? 1 : lv * sp;
+      return { i, q, lo: i.range[0] * q * f, hi: i.range[1] * q * f };
+    });
+    const lo = rows.reduce((a, r) => a + r.lo, 0), hi = rows.reduce((a, r) => a + r.hi, 0);
+    const heavy = ['demo', 'plumb', 'masonry'].filter(k => state.on[k]).length;
+    const weeks = rows.length ? Math.max(2, Math.round(3 + state.ping * 0.12 + heavy * 1.5 + (state.level === 'pre' ? 2 : 0))) : 0;
+    return { rows, lo, hi, weeks };
+  }
+
+  function render() {
+    const r = calc();
+    document.getElementById('total').innerHTML = r.rows.length ? `${wan(r.lo)}–${wan(r.hi)} <small>元</small>` : '請選擇工項';
+    document.getElementById('perping').textContent = r.rows.length ? `${wan(r.lo / state.ping)}–${wan(r.hi / state.ping)}` : '—';
+    document.getElementById('weeks').textContent = r.weeks ? `約 ${r.weeks}–${r.weeks + 2} 週` : '—';
+    document.getElementById('count').textContent = `${r.rows.length} 項`;
+    const max = Math.max(1, ...r.rows.map(x => x.hi));
+    document.getElementById('bars').innerHTML = r.rows.sort((a, b) => b.hi - a.hi).map(x => `
+      <div class="bar"><div class="bar-top"><span>${esc(x.i.name)}</span><span>${wan(x.lo)}–${wan(x.hi)}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(x.hi / max * 100).toFixed(1)}%"></div></div></div>`).join('');
+    // 帶入需求單
+    const summary = summaryText(r);
+    store.set('estimate', { summary, ping: state.ping, cond: state.cond, space: state.space, level: state.level, lo: Math.round(r.lo), hi: Math.round(r.hi) });
+    document.getElementById('to-inquiry').href = `inquiry.html?type=renovate&from=estimate`;
+    const u = new URL(location.href); u.searchParams.set('ping', state.ping); u.searchParams.set('cond', state.cond);
+    history.replaceState(null, '', u);
+  }
+
+  function summaryText(r) {
+    const n = (l, id) => l.find(x => x.id === id).name;
+    return [`【預算試算】${n(E.spaces, state.space)}・${n(E.conditions, state.cond)}・${state.ping} 坪・${n(E.levels, state.level)}`,
+      `參考預算：${wan(r.lo)}–${wan(r.hi)} 元，工期約 ${r.weeks}–${r.weeks + 2} 週`,
+      `工項：${r.rows.map(x => x.i.per === 'unit' ? `${x.i.name}×${x.q}${x.i.unit}` : x.i.name).join('、')}`].join('\n');
+  }
+
+  const form = document.getElementById('est');
+  form.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'space') state.space = t.value;
+    if (t.name === 'level') state.level = t.value;
+    if (t.name === 'cond') { state.cond = t.value; applyDefaults(); renderItems(); }
+    if (t.dataset.item) { state.on[t.dataset.item] = t.checked; t.closest('.item').classList.toggle('off', !t.checked); }
+    render();
+  });
+  form.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'ping' || t.id === 'ping-r') {
+      const v = Math.max(5, Math.min(300, Number(t.value) || 5));
+      state.ping = v;
+      if (t.id === 'ping-r') document.getElementById('ping').value = v; else document.getElementById('ping-r').value = Math.min(120, v);
+      defaultQty(); renderItems();
+    }
+    if (t.dataset.qty) state.qty[t.dataset.qty] = Math.max(0, Number(t.value) || 0);
+    render();
+  });
+  document.getElementById('ping').value = state.ping;
+  document.getElementById('ping-r').value = Math.min(120, state.ping);
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(summaryText(calc())); toast('已複製試算結果'); }
+    catch (e) { toast('無法存取剪貼簿，請手動選取'); }
+  });
+  renderItems(); render();
+});
+</script>
+</body>
+</html>

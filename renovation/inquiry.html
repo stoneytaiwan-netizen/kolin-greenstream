@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>免費諮詢與需求單｜建築設計裝修工場</title>
+<meta name="description" content="填寫裝修、設計、找師傅、建材詢價、B2B 合作或師傅入駐需求，一個工作天內由專人聯繫。">
+<meta name="theme-color" content="#2c3a47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231b1c1e'/%3E%3Cpath d='M8 30V17l12-9 12 9v13' fill='none' stroke='%23f3f1ec' stroke-width='2.4'/%3E%3Cpath d='M15 30v-8h10v8' fill='%23c94a17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="inquiry.html">
+<div id="site-header"></div>
+
+<main>
+<header class="page-head"><div class="wrap">
+  <span class="crumb"><a href="index.html">首頁</a> ／ 需求單</span>
+  <h1 id="form-title">免費諮詢與需求單</h1>
+  <p id="form-lede">選擇需求類型並留下聯絡方式，一個工作天內由專人聯繫。資料僅用於本次服務聯繫。</p>
+</div></header>
+
+<section class="sec" style="padding-top:28px">
+  <div class="wrap layout">
+    <div>
+      <div class="tabs" role="tablist" aria-label="需求類型" id="tabs"></div>
+
+      <form id="lead" novalidate>
+        <div class="panel">
+          <h2 id="type-h">需求內容</h2>
+          <p class="muted" id="type-desc" style="font-size:.88rem;margin-bottom:16px"></p>
+          <div class="form-grid" id="type-fields"></div>
+        </div>
+
+        <div class="panel">
+          <h2>聯絡資料</h2>
+          <p class="muted" style="font-size:.88rem;margin-bottom:16px">電話或 LINE 擇一可聯繫即可，我們會在您方便的時段回覆。</p>
+          <div class="form-grid">
+            <div class="field"><label for="f-name">姓名／稱呼<span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-phone">手機／電話<span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0912-345-678" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+            <div class="field"><label for="f-line">LINE ID</label><input id="f-line" name="line" type="text"></div>
+            <div class="field"><label for="f-city">所在地區<span class="req">*</span></label><select id="f-city" name="city" required></select></div>
+            <div class="field"><label for="f-time">方便聯繫時段</label><select id="f-time" name="time"><option>不限</option><option>平日上午</option><option>平日下午</option><option>平日晚上</option><option>假日</option></select></div>
+            <div class="field full"><label for="f-desc">補充說明</label><textarea id="f-desc" name="desc" placeholder="例如：想把三房改兩房、廚房改開放式、預計年底入住…"></textarea></div>
+            <div class="field full"><label class="check"><input type="checkbox" id="f-consent" required> <span>我同意建築設計裝修工場依《個人資料保護法》蒐集、處理及利用上述資料，用於本次需求聯繫與報價。<span class="req">*</span></span></label></div>
+          </div>
+        </div>
+
+        <div id="form-msg" style="margin-top:16px" aria-live="assertive"></div>
+        <div class="btns" style="margin-top:16px"><button class="btn primary" type="submit" id="submit-btn">送出需求</button><a class="btn ghost" href="estimate.html">先試算預算</a></div>
+      </form>
+
+      <div id="done" hidden></div>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <span class="eyebrow">What's next</span>
+        <ol class="flow" style="grid-template-columns:1fr;border:0;background:none;margin-top:8px">
+          <li style="border-right:0;border-bottom:1px solid var(--line);padding:12px 0"><b>專人聯繫</b><span>一個工作天內確認需求細節</span></li>
+          <li style="border-right:0;border-bottom:1px solid var(--line);padding:12px 0"><b>丈量／提供圖面</b><span>到府丈量或由您提供平面圖</span></li>
+          <li style="border-right:0;border-bottom:1px solid var(--line);padding:12px 0"><b>提案與報價</b><span>平面配置、材料清單與報價單</span></li>
+          <li style="border-right:0;padding:12px 0"><b>簽約與排程</b><span>確認工期、付款節點與保固</span></li>
+        </ol>
+      </div>
+      <div class="panel" style="display:grid;gap:10px">
+        <b>想直接聊？</b>
+        <a class="btn ghost" id="call" href="#"><i data-i="phone"></i> <span></span></a>
+        <a class="btn ghost" id="line" href="#" target="_blank" rel="noopener"><i data-i="chat"></i> LINE 諮詢</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { esc, icon, wan, store, cart, submitLead } = APP;
+  const C = SITE_CONFIG;
+  const qs = new URLSearchParams(location.search);
+
+  const budget = ['50 萬以下','50–100 萬','100–200 萬','200–300 萬','300–500 萬','500 萬以上','尚未確定'];
+  const timing = ['1 個月內','1–3 個月','3–6 個月','半年以上','尚未確定'];
+  const trades = ['木工','水電','泥作','油漆','系統櫃安裝','防水抓漏','空調','拆除清運','鋁窗','地板','其他'];
+
+  const TYPES = {
+    renovate: { tab:'我要裝修', icon:'home', title:'裝修需求', desc:'新屋裝潢、老屋翻新或局部改造，告訴我們空間條件與預算。', fields:[
+      { k:'空間類型', type:'radio', opts:['公寓／大樓','透天／別墅','商業空間','辦公室'], req:true, full:true },
+      { k:'屋況', type:'radio', opts:['新成屋','中古屋','老屋（25 年以上）'], req:true, full:true },
+      { k:'室內坪數', type:'number', ph:'例如 30' },
+      { k:'裝修預算', type:'select', opts:budget },
+      { k:'預計開工', type:'select', opts:timing },
+      { k:'是否需要設計', type:'select', opts:['需要設計＋施工','已有設計，只需施工','不確定'] },
+      { k:'想施作項目', type:'multi', opts:['全室裝修','局部改造','系統櫃','系統廚具','衛浴翻新','水電更新','地板','油漆','空調'], full:true },
+      { k:'預算試算結果', type:'textarea', full:true, ph:'可先使用「預算試算」，結果會自動帶入', id:'est-sum' },
+    ]},
+    design: { tab:'我要設計', icon:'pencil', title:'設計需求', desc:'建築規劃、室內設計、商業空間或建築師媒合。', fields:[
+      { k:'設計類型', type:'radio', opts:['建築規劃','室內設計','商業空間設計','建築師媒合','法規諮詢'], req:true, full:true },
+      { k:'工程性質', type:'select', opts:['新建','增建／改建','室內裝修','尚未確定'] },
+      { k:'面積（坪）', type:'number', ph:'例如 45' },
+      { k:'設計＋工程預算', type:'select', opts:budget },
+      { k:'預計時程', type:'select', opts:timing },
+      { k:'需要的交付內容', type:'multi', opts:['平面配置','3D 模擬圖','施工圖','建築執照申請','室內裝修審查'], full:true },
+    ]},
+    worker: { tab:'找師傅', icon:'hammer', title:'找師傅', desc:'修繕或單項工程，選擇工種與規模，由專人安排審核合格的師傅。', fields:[
+      { k:'需要工種', type:'multi', opts:trades, req:true, full:true },
+      { k:'工程規模', type:'radio', opts:['小修繕（半天內）','單項工程','多工種／全室'], req:true, full:true },
+      { k:'期望施工日期', type:'text', ph:'例如 12 月中旬、週末' },
+      { k:'是否可提供照片', type:'select', opts:['可以，聯繫後提供','不方便'] },
+    ]},
+    material: { tab:'買建材', icon:'brick', title:'建材／系統櫃詢價', desc:'從型錄加入的品項會自動帶入，也可以直接描述需要的規格。', fields:[
+      { k:'詢價品項', type:'textarea', req:true, full:true, ph:'品名、規格、數量；例如：一字型廚具 240cm × 1 套', id:'cart-sum' },
+      { k:'用途', type:'radio', opts:['自用住宅','裝修／設計專案','建案批量'], full:true },
+      { k:'是否需要安裝', type:'select', opts:['需要安裝','只要供貨','不確定'] },
+      { k:'預計交貨日期', type:'text', ph:'例如 2027 年 2 月' },
+    ]},
+    b2b: { tab:'B2B 合作', icon:'handshake', title:'B2B 專業合作', desc:'設計師、裝修公司、建商、經銷商與供應商：工廠直供、批量採購、OEM／ODM 與商機媒合。', fields:[
+      { k:'身分', type:'radio', opts:['設計師','裝修公司','建商','經銷商','供應商／工廠'], req:true, full:true, id:'role' },
+      { k:'公司名稱', type:'text', req:true },
+      { k:'統一編號', type:'text', ph:'選填' },
+      { k:'合作項目', type:'multi', opts:['系統櫃工廠直供','廚具衛浴批量','建材批發','OEM／ODM','工班支援','產品上架合作'], req:true, full:true },
+      { k:'年度／專案採購規模', type:'select', opts:['單一專案','100 萬以下','100–500 萬','500–1,000 萬','1,000 萬以上'] },
+      { k:'專案時程', type:'select', opts:timing },
+    ]},
+    join: { tab:'師傅入駐', icon:'users', title:'師傅入駐申請', desc:'經資料審核與試作後列入合作名單，提供穩定案源與準時付款。', fields:[
+      { k:'專長工種', type:'multi', opts:trades, req:true, full:true },
+      { k:'從業年資', type:'select', opts:['3 年以下','3–5 年','5–10 年','10–20 年','20 年以上'], req:true },
+      { k:'團隊人數', type:'select', opts:['個人','2–3 人','4–10 人','10 人以上'] },
+      { k:'可服務地區', type:'text', ph:'例如：雙北、桃園', req:true },
+      { k:'登記型態', type:'select', opts:['個人','工程行／行號','公司'] },
+      { k:'證照', type:'text', ph:'例如：室內裝修專業施工技術人員、甲級電匠', full:true },
+      { k:'作品連結', type:'text', ph:'FB、IG 或相簿連結（選填）', full:true },
+    ]},
+  };
+
+  let type = TYPES[qs.get('type')] ? qs.get('type') : 'renovate';
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = Object.entries(TYPES).map(([id, t]) => `<button type="button" class="tab" role="tab" id="tab-${id}" data-type="${id}" aria-controls="lead">${icon(t.icon)}${esc(t.tab)}</button>`).join('');
+
+  document.getElementById('f-city').innerHTML = '<option value="">請選擇</option>' + DATA.cities.map(c => `<option>${c}</option>`).join('');
+  document.querySelector('#call span').textContent = C.phone;
+  document.getElementById('call').href = C.phoneHref;
+  document.getElementById('line').href = C.lineHref;
+
+  function fieldHTML(f, i) {
+    const id = f.id || `t-${i}`, req = f.req ? '<span class="req">*</span>' : '';
+    const full = f.full ? ' full' : '';
+    if (f.type === 'radio' || f.type === 'multi') {
+      const t = f.type === 'radio' ? 'radio' : 'checkbox';
+      return `<fieldset class="field${full}" style="border:0;padding:0;margin:0" data-k="${esc(f.k)}" data-req="${f.req ? 1 : 0}" data-kind="${f.type}">
+        <legend class="lbl" style="padding:0;margin-bottom:6px">${esc(f.k)}${req}${f.type === 'multi' ? '<span class="hint">（可複選）</span>' : ''}</legend>
+        <div class="opts">${f.opts.map((o, j) => `<label class="opt"><input type="${t}" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+    }
+    let input;
+    if (f.type === 'select') input = `<select id="${id}"><option value="">請選擇</option>${f.opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+    else if (f.type === 'textarea') input = `<textarea id="${id}" placeholder="${esc(f.ph || '')}"></textarea>`;
+    else input = `<input id="${id}" type="${f.type === 'number' ? 'number' : 'text'}"${f.type === 'number' ? ' inputmode="numeric" min="0"' : ''} placeholder="${esc(f.ph || '')}">`;
+    return `<div class="field${full}" data-k="${esc(f.k)}" data-req="${f.req ? 1 : 0}" data-kind="input"><label for="${id}">${esc(f.k)}${req}</label>${input}</div>`;
+  }
+
+  function setType(t) {
+    type = t;
+    const T = TYPES[t];
+    tabs.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.type === t));
+    document.getElementById('type-h').textContent = T.title;
+    document.getElementById('type-desc').textContent = T.desc;
+    document.getElementById('type-fields').innerHTML = T.fields.map(fieldHTML).join('');
+    document.getElementById('submit-btn').textContent = t === 'join' ? '送出入駐申請' : t === 'b2b' ? '送出合作需求' : '送出需求';
+    document.getElementById('form-msg').innerHTML = '';
+    prefill();
+    const u = new URL(location.href); u.searchParams.set('type', t); history.replaceState(null, '', u);
+  }
+
+  function prefill() {
+    const est = store.get('estimate');
+    const es = document.getElementById('est-sum');
+    if (es && est) {
+      es.value = est.summary;
+      const map = { apt:'公寓／大樓', house:'透天／別墅', shop:'商業空間' }, cmap = { new:'新成屋', mid:'中古屋', old:'老屋（25 年以上）' };
+      checkVal('空間類型', map[est.space]); checkVal('屋況', cmap[est.cond]);
+      const ping = document.querySelector('[data-k="室內坪數"] input'); if (ping) ping.value = est.ping;
+      const b = document.querySelector('[data-k="裝修預算"] select');
+      if (b) { const mid = (est.lo + est.hi) / 2 / 10000; b.value = mid < 50 ? budget[0] : mid < 100 ? budget[1] : mid < 200 ? budget[2] : mid < 300 ? budget[3] : mid < 500 ? budget[4] : budget[5]; }
+    }
+    const cs = document.getElementById('cart-sum');
+    if (cs && cart.items().length) {
+      const [lo, hi] = cart.estimate();
+      cs.value = cart.summary() + `\n（型錄參考總額 ${wan(lo)}–${wan(hi)} 元）`;
+    }
+    const role = { designer:'設計師', contractor:'裝修公司', developer:'建商', dealer:'經銷商' }[qs.get('role')];
+    if (role) checkVal('身分', role);
+  }
+  function checkVal(k, v) {
+    const el = [...document.querySelectorAll(`[data-k="${k}"] input`)].find(i => i.value === v);
+    if (el) el.checked = true;
+  }
+
+  tabs.addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) setType(b.dataset.type); });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+    const ids = Object.keys(TYPES), i = ids.indexOf(type);
+    const n = ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length];
+    setType(n); document.getElementById('tab-' + n).focus();
+  });
+
+  function collect() {
+    const fields = {}, errors = [];
+    document.querySelectorAll('#type-fields [data-k]').forEach(el => {
+      const k = el.dataset.k; let v;
+      if (el.dataset.kind === 'input') v = el.querySelector('input,select,textarea').value.trim();
+      else v = [...el.querySelectorAll('input:checked')].map(i => i.value).join('、');
+      fields[k] = v;
+      const bad = el.dataset.req === '1' && !v;
+      const ctl = el.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');
+      if (ctl) ctl.setAttribute('aria-invalid', bad);
+      if (bad) errors.push(k);
+    });
+    const g = id => document.getElementById(id);
+    const data = { type, name: g('f-name').value.trim(), phone: g('f-phone').value.trim(), email: g('f-email').value.trim(),
+      line: g('f-line').value.trim(), city: g('f-city').value, fields };
+    fields['方便聯繫時段'] = g('f-time').value;
+    fields['補充說明'] = g('f-desc').value.trim();
+    const chk = (id, ok, label) => { g(id).setAttribute('aria-invalid', !ok); if (!ok) errors.push(label); };
+    chk('f-name', !!data.name, '姓名');
+    chk('f-phone', /^[0-9+\-\s()#]{8,20}$/.test(data.phone), '電話（格式）');
+    chk('f-email', !data.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email), 'Email（格式）');
+    chk('f-city', !!data.city, '所在地區');
+    if (!g('f-consent').checked) errors.push('個資同意');
+    return { data, errors };
+  }
+
+  document.getElementById('lead').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    const { data, errors } = collect();
+    if (errors.length) {
+      msg.innerHTML = `<div class="alert warn">${icon('alert')}<span>請確認以下欄位：${errors.map(esc).join('、')}</span></div>`;
+      const first = document.querySelector('[aria-invalid="true"]'); if (first) first.focus();
+      return;
+    }
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = '送出中…';
+    try {
+      const r = await submitLead(data);
+      if (type === 'material') cart.clear();
+      if (type === 'renovate') store.del('estimate');
+      document.getElementById('lead').hidden = true;
+      document.getElementById('tabs').hidden = true;
+      const done = document.getElementById('done');
+      done.hidden = false;
+      done.innerHTML = `<div class="panel" style="display:grid;gap:14px">
+        <div class="alert ok">${icon('checkc')}<span><b>已收到您的${esc(TYPES[type].title)}</b><br>案件編號 <span class="mono">${esc(r.id)}</span>，我們將於一個工作天內與您聯繫。</span></div>
+        ${r.demo ? `<div class="alert warn">${icon('alert')}<span>目前為<b>示範模式</b>：網站尚未設定表單後端，資料只保存在這台裝置的瀏覽器中，尚未傳送給客服。急件請直接來電 ${esc(C.phone)}。</span></div>` : ''}
+        <div class="btns"><a class="btn primary" href="index.html">回到首頁</a><a class="btn ghost" href="cases.html">看案例與裝修知識</a></div>
+      </div>`;
+      done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      msg.innerHTML = `<div class="alert warn">${icon('alert')}<span>送出失敗，請稍後再試，或直接來電 ${esc(C.phone)}。</span></div>`;
+      btn.disabled = false; btn.textContent = '重新送出';
+    }
+  });
+
+  setType(type);
+});
+</script>
+</body>
+</html>

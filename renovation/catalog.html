@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>建材設備型錄｜系統櫃・廚具・地板・衛浴｜建築設計裝修工場</title>
+<meta name="description" content="系統櫃、系統廚具、磁磚、地板、門窗、衛浴、燈具、五金、塗料與智慧家居型錄。工廠直供參考價，一次加入詢價單取得正式報價。">
+<meta name="theme-color" content="#2c3a47">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231b1c1e'/%3E%3Cpath d='M8 30V17l12-9 12 9v13' fill='none' stroke='%23f3f1ec' stroke-width='2.4'/%3E%3Cpath d='M15 30v-8h10v8' fill='%23c94a17'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-page="catalog.html">
+<div id="site-header"></div>
+
+<main>
+<header class="page-head"><div class="wrap">
+  <span class="crumb"><a href="index.html">首頁</a> ／ 建材型錄</span>
+  <h1>建材設備型錄</h1>
+  <p>挑選需要的品項加入詢價單，一次送出即可取得正式報價。標示「工廠直供」的品項由合作工廠直接生產，可依尺寸客製。</p>
+</div></header>
+
+<section class="sec" style="padding-top:28px">
+  <div class="wrap">
+    <div class="chips" id="cats" role="group" aria-label="分類" style="margin-bottom:14px"></div>
+    <div class="toolbar">
+      <div class="search"><i data-i="search"></i><input type="search" id="q" placeholder="搜尋品名、規格，例如：F1、防水、廚具" aria-label="搜尋型錄"></div>
+      <label class="check" style="align-items:center"><input type="checkbox" id="only-f"> 只看工廠直供</label>
+      <select id="sort" aria-label="排序">
+        <option value="default">預設排序</option>
+        <option value="low">參考價：低到高</option>
+        <option value="high">參考價：高到低</option>
+      </select>
+      <button class="btn dark sm" type="button" data-open-cart><i data-i="list"></i> 詢價單 <span class="mono" data-cart-num>0</span></button>
+    </div>
+    <p class="muted" id="result-n" style="font-size:.86rem;margin-bottom:12px"></p>
+    <div class="products" id="products"></div>
+    <p class="demo-note" style="margin-top:20px"><i data-i="alert"></i>型錄為示範資料，價格為市場參考區間（未稅、依數量與規格調整），正式報價以業務回覆為準。</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>找不到需要的規格？</h2><p>設計師、裝修公司與建商可直接提供圖面或規格表，我們協助拆單與工廠報價。</p></div>
+    <div class="btns"><a class="btn dark" href="inquiry.html?type=b2b">B2B 專案詢價</a></div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { esc, wan, icon, cart, toast } = APP;
+  const qs = new URLSearchParams(location.search);
+  let cat = DATA.categories.some(c => c.id === qs.get('cat')) ? qs.get('cat') : 'all';
+  const catsEl = document.getElementById('cats');
+  catsEl.innerHTML = [`<button type="button" class="chip" data-cat="all">全部</button>`]
+    .concat(DATA.categories.map(c => `<button type="button" class="chip" data-cat="${c.id}">${icon(c.icon)}${esc(c.name)}</button>`)).join('');
+
+  function syncCats() { catsEl.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat)); }
+  function card(p) {
+    const c = DATA.categories.find(x => x.id === p.cat);
+    const tags = (p.factory ? ['<span class="f">工廠直供</span>'] : []).concat(p.tags.filter(t => t !== '工廠直供').slice(0, 2).map(t => `<span>${esc(t)}</span>`));
+    return `<article class="product">
+      <div class="swatch" style="background:linear-gradient(135deg,${c.color},color-mix(in srgb,${c.color} 60%,#000))">
+        <div class="ptags">${tags.join('')}</div>${icon(c.icon)}
+      </div>
+      <div class="pbody">
+        <span class="pcat">${esc(c.name)}・${esc(p.id)}・${esc(p.origin)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p class="pspec">${esc(p.spec)}</p>
+        <div class="pprice">
+          <div><b>${wan(p.price[0])}–${wan(p.price[1])}</b><small>參考價 / ${esc(p.unit)}</small></div>
+          <button class="btn primary sm" type="button" data-add="${p.id}" aria-label="將 ${esc(p.name)} 加入詢價單">${icon('plus')} 詢價</button>
+        </div>
+      </div>
+    </article>`;
+  }
+  function render() {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const onlyF = document.getElementById('only-f').checked;
+    const sort = document.getElementById('sort').value;
+    let list = DATA.products.filter(p => (cat === 'all' || p.cat === cat) && (!onlyF || p.factory)
+      && (!q || (p.name + p.spec + p.tags.join('') + p.id).toLowerCase().includes(q)));
+    if (sort === 'low') list = list.slice().sort((a, b) => a.price[0] - b.price[0]);
+    if (sort === 'high') list = list.slice().sort((a, b) => b.price[1] - a.price[1]);
+    document.getElementById('products').innerHTML = list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1">沒有符合的品項，試試其他關鍵字，或直接 <a href="inquiry.html?type=material">告訴我們需求</a>。</div>`;
+    document.getElementById('result-n').textContent = `共 ${list.length} 項`;
+    syncCats();
+  }
+  function syncNum() { document.querySelectorAll('[data-cart-num]').forEach(el => el.textContent = cart.items().length); }
+
+  catsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    cat = b.dataset.cat; render();
+    const u = new URL(location.href); if (cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat); history.replaceState(null, '', u);
+  });
+  document.getElementById('q').addEventListener('input', render);
+  document.getElementById('only-f').addEventListener('change', render);
+  document.getElementById('sort').addEventListener('change', render);
+  document.getElementById('products').addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    cart.add(b.dataset.add, 1); syncNum();
+    const p = DATA.products.find(x => x.id === b.dataset.add);
+    toast(`已加入詢價單：${p.name}`);
+  });
+  document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-clear-cart]')) setTimeout(syncNum); });
+  render(); syncNum();
+});
+</script>
+</body>
+</html>
